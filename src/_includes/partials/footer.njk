@@ -1,0 +1,30 @@
+{% from "partials/icons.njk" import icon %}
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="{{ '/' | absoluteUrl(site.url) }}">
+        <img class="brand__logo" src="/assets/img/logo.svg" alt="" width="36" height="36" />
+        <span class="brand__name">LogParsing<span class="brand__dot">.</span>com</span>
+      </a>
+      <p class="site-footer__tag">{{ site.description }}</p>
+      <a class="site-footer__social" href="{{ site.github }}" aria-label="LogParsing on GitHub" rel="noopener noreferrer" target="_blank">
+        {{ icon("github", 22) }}<span>GitHub</span>
+      </a>
+    </div>
+
+    {% for sec in site.sections %}
+      {%- set children = sec.slug | childrenOfPath(collections.contentTree) -%}
+      <div class="site-footer__col">
+        <h4>{{ sec.title.split(' & ')[0] }}</h4>
+        <a href="{{ ('/' + sec.slug + '/') | absoluteUrl(site.url) }}">Overview</a>
+        {% for child in children %}
+          <a href="{{ child.url | absoluteUrl(site.url) }}">{{ child.title }}</a>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="site-footer__bottom">
+    &copy; {{ ""| year }} {{ site.name }} &middot; SOC Log Parsing &amp; Alert Correlation Automation
+  </div>
+</footer>

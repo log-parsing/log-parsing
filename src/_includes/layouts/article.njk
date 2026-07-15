@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+needsMermaid: false
+---
+<article class="article-wrap">
+  {%- set crumbs = page.url | breadcrumbs(collections.contentTree) -%}
+  {% if crumbs.length %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | absoluteUrl(site.url) }}">Home</a>
+      {% for crumb in crumbs %}
+        <span class="sep">/</span>
+        {% if loop.last %}
+          <span aria-current="page">{{ crumb.title }}</span>
+        {% elif crumb.exists %}
+          <a href="{{ crumb.url | absoluteUrl(site.url) }}">{{ crumb.title }}</a>
+        {% else %}
+          <span>{{ crumb.title }}</span>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  <h1 class="article-title">{{ pageTitle or title }}</h1>
+
+  <div class="article-body">
+    {{ content | safe }}
+  </div>
+
+  {%- set siblings = page | siblingsOf(collections.contentTree) -%}
+  {%- set childPages = page | childrenOf(collections.contentTree) -%}
+
+  {% if childPages.length %}
+    <section class="related" aria-label="Subtopics">
+      <h2>Explore deeper</h2>
+      <div class="related__grid">
+        {% for c in childPages %}
+          <a class="related__item" href="{{ c.url | absoluteUrl(site.url) }}">
+            {{ c.title }}
+            <small>Read the guide →</small>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if siblings.length %}
+    <section class="related" aria-label="Related pages">
+      <h2>Related guides</h2>
+      <div class="related__grid">
+        {% for s in siblings %}
+          <a class="related__item" href="{{ s.url | absoluteUrl(site.url) }}">
+            {{ s.title }}
+            <small>Related read →</small>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</article>

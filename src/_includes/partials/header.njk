@@ -1,0 +1,24 @@
+{% from "partials/icons.njk" import icon %}
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a class="brand" href="{{ '/' | absoluteUrl(site.url) }}" aria-label="{{ site.name }} — Home">
+      <img class="brand__logo" src="/assets/img/logo.svg" alt="" width="36" height="36" />
+      <span class="brand__name">LogParsing<span class="brand__dot">.</span>com</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      {{ icon("menu", 22) }}
+    </button>
+
+    <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <a href="{{ '/' | absoluteUrl(site.url) }}" class="{% if page.url == '/' %}is-active{% endif %}">
+        {{ icon("home", 18) }}<span>Home</span>
+      </a>
+      {% for sec in site.sections %}
+        <a href="{{ ('/' + sec.slug + '/') | absoluteUrl(site.url) }}" class="{% if page.url and page.url.startsWith('/' + sec.slug + '/') %}is-active{% endif %}">
+          {{ icon(sec.icon, 18) }}<span>{{ sec.title.split(' & ')[0] }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

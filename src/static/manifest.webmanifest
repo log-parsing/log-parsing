@@ -1,0 +1,22 @@
+{
+  "name": "LogParsing.com — SOC Log Parsing & Alert Correlation Automation",
+  "short_name": "LogParsing",
+  "description": "Reliable log ingestion, threat-intel correlation, MITRE ATT&CK mapping, false-positive reduction, SOAR automation, and compliance-ready audit trails for modern SOCs.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f8fc",
+  "theme_color": "#2563eb",
+  "lang": "en-US",
+  "categories": ["education", "developer", "security"],
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/icon-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

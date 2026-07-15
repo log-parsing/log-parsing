@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "partials/head.njk" %}
+</head>
+<body>
+{% include "partials/header.njk" %}
+<main class="page" id="main">
+  {{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+<script src="/assets/js/site.js?v={{ assets['js/site.js'] }}" defer></script>
+{%- if needsMermaid %}
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: {
+      primaryColor: "#e0eaff",
+      primaryTextColor: "#0f172a",
+      primaryBorderColor: "#2563eb",
+      lineColor: "#7c3aed",
+      secondaryColor: "#efe7ff",
+      tertiaryColor: "#dcfce7",
+      fontFamily: "ui-sans-serif, system-ui, sans-serif"
+    },
+    securityLevel: "strict"
+  });
+</script>
+{%- endif %}
+</body>
+</html>

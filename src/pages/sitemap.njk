@@ -1,0 +1,21 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ site.url }}/</loc>
+    <lastmod>{{ buildDate }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  {%- for p in collections.contentTree %}
+  <url>
+    <loc>{{ p.url | absoluteUrl(site.url) }}</loc>
+    <lastmod>{{ buildDate }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>{% if p.depth == 1 %}0.9{% elif p.depth == 2 %}0.7{% else %}0.5{% endif %}</priority>
+  </url>
+  {%- endfor %}
+</urlset>

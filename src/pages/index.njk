@@ -1,0 +1,128 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+pageTitle: Cybersecurity SOC Log Parsing & Alert Correlation Automation
+description: Production patterns for SOC log ingestion, threat-intel correlation, MITRE ATT&CK mapping, false-positive reduction, SOAR automation, and audit compliance.
+needsMermaid: false
+---
+{% from "partials/icons.njk" import icon %}
+<section class="hero">
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__art" aria-hidden="true">
+        <img src="/assets/img/logo-mark.svg" alt="" width="180" height="180" />
+      </div>
+      <div class="hero__copy">
+        <span class="hero__eyebrow">SOC engineering, made deterministic</span>
+        <h1 class="hero__title">Log parsing &amp; alert correlation automation for modern SOCs</h1>
+        <p class="hero__lede">
+          Production-grade engineering patterns for SOC analysts, security engineers,
+          Python automation developers, and platform/DevOps teams &mdash; from raw telemetry
+          to actionable, MITRE-mapped, compliance-ready intelligence.
+        </p>
+        <p class="hero__lede">
+          Build reliable, scalable ingestion pipelines for Syslog, JSON, and CSV.
+          Implement precise threat-intel correlation and MITRE ATT&amp;CK mapping.
+          Cut false positives with dynamic scoring and rule tuning. Automate SOAR
+          playbooks, alert routing, and ticket creation while maintaining immutable
+          audit trails aligned with NIST, ISO, and PCI&#8209;DSS.
+        </p>
+
+        <div class="cta-grid" role="navigation" aria-label="Primary topics">
+          {% for sec in site.sections %}
+            <a class="cta" href="{{ ('/' + sec.slug + '/') | absoluteUrl(site.url) }}" style="--accent: {{ sec.accent }}">
+              <span class="cta__icon">{{ icon(sec.icon, 24) }}</span>
+              <span class="cta__body">
+                <span class="cta__title">{{ sec.title }}</span>
+                <span class="cta__subtitle">{{ sec.summary }}</span>
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="home-intro">
+    <h2>From chaotic telemetry to deterministic intelligence</h2>
+    <p>
+      Modern SOC operations are bottlenecked not by log collection but by signal
+      extraction. The guides on LogParsing.com treat ingestion, parsing,
+      normalization, and correlation as a layered engineering discipline &mdash;
+      not a set of vendor knobs &mdash; so detection coverage scales with your
+      telemetry volume instead of collapsing under it.
+    </p>
+    <p>
+      Each section pairs architectural reasoning with production-ready Python
+      reference implementations: async ingestion, schema-validated normalization,
+      stateful correlation windows, threat-intel enrichment, MITRE ATT&amp;CK
+      alignment, dynamic severity scoring, and threshold tuning grounded in
+      historical baselines.
+    </p>
+  </div>
+
+  <div class="section-heading">
+    <h2>Four engineering domains</h2>
+    <p>Pick where to dive in &mdash; each domain links into deep, code-backed guides.</p>
+  </div>
+
+  <div class="section-grid">
+    {% for sec in site.sections %}
+      <a class="section-card" href="{{ ('/' + sec.slug + '/') | absoluteUrl(site.url) }}" style="--accent: {{ sec.accent }}">
+        <span class="section-card__icon">{{ icon(sec.icon, 26) }}</span>
+        <h3 class="section-card__title">{{ sec.title }}</h3>
+        <p class="section-card__summary">{{ sec.summary }}</p>
+        {%- set children = sec.slug | childrenOfPath(collections.contentTree) -%}
+        {% if children.length %}
+          <ul class="section-card__topics">
+            {% for c in children %}
+              <li>{{ c.title }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <span class="section-card__more">Explore the section →</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  {%- set featured = collections.contentTree | selectattr("depth", "equalto", 3) -%}
+  {% if featured.length %}
+    <div class="section-heading">
+      <h2>Start here — hands-on guides</h2>
+      <p>Code-backed, copy-ready tutorials that turn the domains above into working Python.</p>
+    </div>
+    <div class="guide-grid">
+      {% for g in featured %}
+        <a class="guide-card" href="{{ g.url | absoluteUrl(site.url) }}">
+          <span class="guide-card__kicker">{{ g.relPath.split('/')[0] | replace('-', ' ') }}</span>
+          <span class="guide-card__title">{{ g.data.title | shortTitle }}</span>
+          {% if g.data.description %}<span class="guide-card__desc">{{ g.data.description | excerpt(22) }}</span>{% endif %}
+          <span class="guide-card__more">Read the guide →</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="section-heading">
+    <h2>Browse every topic</h2>
+    <p>All ingestion, taxonomy, correlation, and response-automation topics across the four domains.</p>
+  </div>
+  <div class="topic-cols">
+    {% for sec in site.sections %}
+      {%- set children = sec.slug | childrenOfPath(collections.contentTree) -%}
+      <div class="topic-col">
+        <h3 class="topic-col__head" style="--accent: {{ sec.accent }}">
+          <a href="{{ ('/' + sec.slug + '/') | absoluteUrl(site.url) }}">{{ sec.title }}</a>
+        </h3>
+        <ul class="topic-col__list">
+          {% for c in children %}
+            <li><a href="{{ c.url | absoluteUrl(site.url) }}">{{ c.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</section>

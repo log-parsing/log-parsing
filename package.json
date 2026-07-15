@@ -1,0 +1,25 @@
+{
+  "name": "logparsing-com",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cybersecurity SOC Log Parsing & Alert Correlation Automation",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "watch": "eleventy --watch",
+    "clean": "rm -rf _site",
+    "deploy": "npm run clean && npm run build && wrangler pages deploy _site --project-name=logparsing --branch=main --commit-dirty=true",
+    "deploy:preview": "npm run clean && npm run build && wrangler pages deploy _site --project-name=logparsing --branch=preview --commit-dirty=true"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.0.1",
+    "markdown-it-attrs": "^4.2.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "markdown-it-katex": "^2.0.3",
+    "markdown-it-footnote": "^4.0.0",
+    "slugify": "^1.6.6"
+  }
+}
